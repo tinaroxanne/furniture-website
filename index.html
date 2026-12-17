@@ -1,161 +1,324 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VetBoss Furniture &amp;
-
-    <Landscape/title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VetBoss Furniture &amp; Landscape</title>
     <style>
-        /* CSS Section: Univeral Reset 
+      /* CSS Section: Univeral Reset 
         The * selector targets EVERY element on the page.  This is a common "CSS Reset" technique  to remove default browser spacing.
         */
-        *{
-            /* Removes default margin from all elements (paragraphs, headings) No outside space. 
+      * {
+        /* Removes default margin from all elements (paragraphs, headings) No outside space. 
             */
-            margin: 0;
-            /* Removes default padding from all elements.  No inside space.
+        margin: 0;
+        /* Removes default padding from all elements.  No inside space.
             */
-            padding: 0;
-            /* Makes width and height calculations include padding and border.  Sizes are easier to predict.
+        padding: 0;
+        /* Makes width and height calculations include padding and border.  Sizes are easier to predict.
             */
-            box-sizing: border-box;
-        }
-            /* CSS SECTION: HERO SECTION 
+        box-sizing: border-box;
+      }
+      /* CSS SECTION: HERO SECTION 
             The .hero is the large full-screen intoductory section with a video in the bacground.  Hero class styles the main hero container.  position: relative allows child elements to be positied absoltuely inside of it.
             */
-            .hero {
-                position: relative;
-            
-            /* 100% of the parent wideth, as wide as the screen
-            */
-            width: 100%;
-            /* 100 vh = 100% of the viewpoort height (full screen height) */
-            height: 100vh;
-            /* Hide any content that overflows the container.
-            */
-            overflow: hidden;
-    
-        }
+      .hero {
+        position: relative;
 
-        /*Syles the <video> element inside .hero.
+        /* 100% of the parent wideth, as wide as the screen
+            */
+        width: 100%;
+        /* 100 vh = 100% of the viewpoort height (full screen height) */
+        height: 100vh;
+        /* Hide any content that overflows the container.
+            */
+        overflow: hidden;
+      }
+
+      /*Syles the <video> element inside .hero.
             positions: absolute removes it from normal flow so we can layer it.
         */
-        .hero video {
-            position: absolute;
-            /* Starts at the top left corner of the hero
+      .hero video {
+        position: absolute;
+        /* Starts at the top left corner of the hero
             */
-            top: 0;
-            left: 0;
-            /* Ensure the video covers the full width even if slihtly cropped
+        top: 0;
+        left: 0;
+        /* Ensure the video covers the full width even if slihtly cropped
             */
-            min-width: 100%;
-            /*Ensures the video covers the full height even if slight cropped*/
-            min-height: 100%;
-            /* Scales the video nicely while maintaing its aspect ratio*/
-            object-fit: cover;
-            /* Places video behind other content (z-index is layering)*/
-            z-index: 0;
+        min-width: 100%;
+        /*Ensures the video covers the full height even if slight cropped*/
+        min-height: 100%;
+        /* Scales the video nicely while maintaing its aspect ratio*/
+        object-fit: cover;
+        /* Places video behind other content (z-index is layering)*/
+        z-index: 0;
+      }
 
-        }
-
-        /*.hero::before creates a dark overlay on top of the video.  ;; before adds an extra empty layer to the hero. Its is a dark see-thorught film over the video. 
+      /*.hero::before creates a dark overlay on top of the video.  ;; before adds an extra empty layer to the hero. Its is a dark see-thorught film over the video. 
         This makes the white text readable over the bright video*/
-        .hero::before { 
-            /*An empty layer.  ::before needs this line to show up. */
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            /* covers the whole hero*/
-            width: 100%;
-            height: 100%;
-            /* rgba iss a see through color. 0.4 = 40% dark.*/
-            background: rgba(0, 0, 0, 0.4);
-            /* Places the over lay above the video but below the text*/
-            z-index: 1;
-            
-        }
+      .hero::before {
+        /*An empty layer.  ::before needs this line to show up. */
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        /* covers the whole hero*/
+        width: 100%;
+        height: 100%;
+        /* rgba iss a see through color. 0.4 = 40% dark.*/
+        background: rgba(0, 0, 0, 0.4);
+        /* Places the over lay above the video but below the text*/
+        z-index: 1;
+      }
 
-        /* .hero-content holds the heading, paragraph, and buttons.  position: relative + z-index: 2; brings it above the overlay*/
-        .hero-content{
-            position: relative;
-            z-index: 2;
-            /* Text coloer will be white*/
-            color: white;
-            /*Center the text inside the box*/
-            text-align: center;
-            /* Vertcally center the content using top + a transform trick. */
-            top: 50%;
-            transform: translateY(-50%);
-            /*0 inside space top and bottom, 20 px of inside space left and right .*/
-            padding: 0 20px;
-            /*Adds a subtle shadow so the text remains readable ove rthe video*/
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      /* .hero-content holds the heading, paragraph, and buttons.  position: relative + z-index: 2; brings it above the overlay*/
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        /* Text coloer will be white*/
+        color: white;
+        /*Center the text inside the box*/
+        text-align: center;
+        /* Vertcally center the content using top + a transform trick. */
+        top: 50%;
+        transform: translateY(-50%);
+        /*0 inside space top and bottom, 20 px of inside space left and right .*/
+        padding: 0 20px;
+        /*Adds a subtle shadow so the text remains readable ove rthe video*/
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      }
 
-        }
-
-        /*Styles the main heading inside hero.  rem is a unit of size: 3 rem = 3 times the normal text.*/
-        .hero-content h1 {
-            font-size: 3rem;
-            /*Space under the heading.
+      /*Styles the main heading inside hero.  rem is a unit of size: 3 rem = 3 times the normal text.*/
+      .hero-content h1 {
+        font-size: 3rem;
+        /*Space under the heading.
             */
-            margin-bottom: 1 rem;
+        margin-bottom: 1 rem;
+      }
 
-        }
+      /* Styles the paragraph inside hero */
+      .hero-content p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        /* The text box is never wider than 600px.*/
+        max-width: 600px;
+        /* Centers the paragragh horizontally.  Auto on both sides centers the text box.*/
+        margin-left: auto;
+        margin-right: auto;
+      }
 
-        /* Styles the paragraph inside hero */
-        .hero-content p{
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            /* The text box is never wider than 600px.*/
-            max-width: 600px;
-            /* Centers the paragragh horizontally.  Auto on both sides centers the text box.*/
-            margin-left: auto;
-            margin-right: auto;
-        }
+      /* Container for the call to action buttons.  It uses a flexbox.*/
+      .hero-buttons {
+        /* flexbox: the buttons line up along the main axis.*/
+        display: flex;
+        /*Groups the buttons in the middle of the main axis.*/
+        justify-content: center;
+        /*Allows buttons to wrap to the next line on small screens. */
+        flex-wrap: wrap;
+        /* 16 px of space between the buttons.*/
+        gap: 16px;
+      }
 
-        /* Container for the call to action buttons.  It uses a flexbox.*/
-        .hero-buttons {
-            /* flexbox: the buttons line up along the main axis.*/
-            display: flex;
-            /*Groups the buttons in the middle of the main axis.*/
-            justify-content: center;
-            /*Allows buttons to wrap to the next line on small screens. */
-            flex-wrap: wrap;
-            /* 16 px of space between the buttons.*/
-            gap: 16px;
-        }
-
-        /* CSS SECTION: BUTTONS
+      /* CSS SECTION: BUTTONS
         Base button style used by both light and dark buttons*/
-        .btn {
-            /* Removes the default underline from links*/
-            text-decoration: none;
-            /*Semi-Trnsparent white background at 20%.*/
-            background-color: rgba(255, 255, 255, 0.2);
-            /* A 2px solid white outline*/
-            border: 2px solid white;
-            color: white;
-            /* Inside space: 12px top and bottom, 28px on both sides.*/
-            padding: 12px 28px;
-            /* Rounded edges, make the button look pill shaped. */
-            border-radius: 30px;
-            /* changes happen smoothly over 0.3 seconds and not all at once.*/
-            transition: all 0.3s ease;
-            /* The mouse turns into a pointing hand */
-            cursor: pointer;
-        }
-        /* Hover state for normal buttons. :hover = when the mouse is on the button.  it turn solid white. */
-        .btn:hover {
-            background-color: white;
-            color: black;
-        }
+      .btn {
+        /* Removes the default underline from links*/
+        text-decoration: none;
+        /*Semi-Trnsparent white background at 20%.*/
+        background-color: rgba(255, 255, 255, 0.2);
+        /* A 2px solid white outline*/
+        border: 2px solid white;
+        color: white;
+        /* Inside space: 12px top and bottom, 28px on both sides.*/
+        padding: 12px 28px;
+        /* Rounded edges, make the button look pill shaped. */
+        border-radius: 30px;
+        /* changes happen smoothly over 0.3 seconds and not all at once.*/
+        transition: all 0.3s ease;
+        /* The mouse turns into a pointing hand */
+        cursor: pointer;
+      }
+      /* Hover state for normal buttons. :hover = when the mouse is on the button.  it turn solid white. */
+      .btn:hover {
+        background-color: white;
+        color: black;
+      }
+      /*Dark variant of th eebutton an extra cdlass tht makes th button dark a link can have two classes: class="btn btn-dark".*/
+      .btn-dark {
+        background-color: rgba(0, 0, 0, 0.6);
+        border-color: 2px solid rgba(255, 255, 255, 0.3);
+        color: black;
+      }
+      /*Hover state for dark buttons.*/
+      .btn-dark:hover {
+        background-color: black;
+        color: white;
+        border-color: white;
+      }
+      /* CSS Section: CARD SECTION*/
+      .card-section {
+        /* #f5f5f5f5 is a very light gray color.*/
+        background-color: #f5f5f5;
+        /*Inside space: 80px top and bottom, 24px on the sides.*/
+        padding: 80px 24px;
+        text-align: center;
+      }
 
+      /* The "Our featured services" heading*/
+      .card-section h2 {
+        font-size: 2rem;
+        margin-bottom: 48px;
+        color: #222;
+      }
+      /* .card-container uses CSS Grid for responsive card layout.  Repeats (auto-fit, minmax (260px, 1 fr)) crates as many columsn a we can fit, with eah column being at least 260px wide. */
+      .card-container {
+        /*Turns on the Grid.*/
+        display: grid;
+        /* Creates as many columns as we can fit, with each column being at least 260px wide. */
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        /* Adds space between the grid items. */
+        gap: 30px;
+        /* Never wider than 1200px*/
+        max-width: 1200px;
+        /* 0 on top and bottom, auto on the sides = centered */
+        margin: 0 auto;
+      }
+      /* Individual card stlying , one card: a white box with rounded courner and soft shadow */
+      .card {
+        background-color: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        /* Initial state for scroll animation  */
+        transform: translateY(40px);
+        opacity: 0;
+        /* smooth animation  when .show class is added, the move and fade-in each take 0.6 seconds*/
+        transition:
+          transform 0.6s ease,
+          opacity 0.6s ease;
+      }
 
+      /*  JavaScript adds the class "show" when a card scrolls into view  The card then slides up and fades in. */
+      .card.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      /* Hover lift effect.*/
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+      /* Every card picture is the same size.*/
+      .card img {
+        width: 100%;
+        height: 200px;
+
+        /* Fill the space without stretching the picture.*/
+        object-fit: cover;
+      }
+
+      /*   Space inside the text part of the card.*/
+      .card-content {
+        padding: 20px;
+      }
+      /* The Card title*/
+      .card-content h3 {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+        color: #222;
+      }
+
+      /*The card text.*/
+      .card-content p {
+        font-size: 0.95rem;
+        color: #636262;
+        /*  Line-height for better readability */
+        line-height: 1.6;
+        margin-bottom: 16px;
+      }
+
+      /* Turns the "Read more" link into a button into a blue button */
+      .card-content a {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+
+        /* The color transition takes 0.3s.*/
+        transition: background-color 0.3s ease;
+      }
+      /* a darker blue when the mouse is on it*/
+
+      .card-content a:hover {
+        background-color: #0056b3;
+      }
+      /* CSS SECTION: FOOTER */
+      .footer {
+        background-color: #111;
+        color: white;
+        width: 100%;
+        text-align: center;
+        padding: 32px 24px;
+      }
+      .footer p {
+        font-size: 0.9rem;
+        color: #aaa;
+      }
+
+      /*   CSS SECTION: RESPONSIVE DESIGN (MEDIA QUERIES) 
+        A media query for screens smaller than 640px wide or smaller.  This is how the page fits on phones */
+      @media (max-width: 640px) {
+        /* The hero heading is smaller on phones */
+        .hero-content h1 {
+          font-size: 2rem;
+        }
+        /* The hero paragraph is smaller on phones */
+        .hero-content p {
+          font-size: 1rem;
+        }
+        .card-content h3 {
+          padding: 48px 16px;
+        }
+      }
     </style>
-</head>
-<body>
-    
-</body>
+  </head>
+  <!-- The body: Everything the user see on the page, contains all visible content. -->
+  <body>
+    <!--Hero Section: The big banner at the top.-->
+
+    <section class="hero">
+      <!-- Video element with modern attibutes: autolay + muted + loop =
+         common pattern for background videos 
+         playsinline = required for autoplay on iOS Safari-->
+      <video autoplay muted loop playsinline>
+        <!--  Source file for the video.  In a real project this path must point to an atcal video file. -->
+        <source
+          src="videos/Hero Furniture BG13.mp4
+"
+          type="video/mp4"
+        />
+
+        <!-- Fallback content for browsers that don't support the video tag -->
+        Your browser does not support the video tag.
+      </video>
+      <!-- A div is a plain box.  This one holds the words and buttons-->
+      <div class="hero-content">
+        <!-- h1 is the main heading.  Only one per page. -->
+        <h1>Your Place for Everything Funiture and Landscape</h1>
+        <!-- p is a paragraph.  It contains the main message of the hero section. -->
+        <p>
+          We design and create inviting outdoor environments for your home and
+          gatherings.
+        </p>
+
+        <!-- The box for the 1 button(the flebox CSS works on it.) -->
+        <div class="hero-button">
+          <a href="#cards" class="btn">Learn More</a>
+        </div>
+      </div>
+    </section>
+  </body>
 </html>
