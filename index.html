@@ -320,5 +320,100 @@
         </div>
       </div>
     </section>
+
+    <!--SERVICES / CARDS SECTION
+    id= "cards" is used to the "Learn More" button for smooth scrolling
+    -->
+    <section id="cards" class="card-section">
+      <h2>Our Featured Servcies</h2>
+     
+      <!--  The box that hols the cards (the grid CSS works on it.). -->
+      <div class="card-container">
+        <!-- Each card is a white box with a picture, title, text, and button. -->
+        <div class="card">
+            <!-- Card 1 -->
+          <!-- img shows a picture. alt describes it in words for screen readers, or if the image doesn't load. -->
+          <img src="images/Image20261216192825.jpg" alt="Shrubs and Plants" />
+          <div class="card-content">
+            <h3>Shrubs and Plants</h3>
+            <p>
+              Carefully selected shrubs and plants to enhance your outdoor
+              space.
+            </p>
+            <a href="#">Read More</a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+    <div class="card">
+        <img src="images/Outside Furniture Card2.jpeg" alt="Backyard Coverings" />
+        <div class="card-content">
+          <h3>Backyard Coverings</h3>
+          <p>Pergolas, Shades sails, and patio covers that transform your backyard into a comfortable retreat.</p>
+
+            
+                    <a href="#">Read More</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+       <div class="card">
+        <img src="images/Hero Landscaping BG11.jpeg" alt="Walking Paths" />
+        <div class="card-content">
+          <h3>Walking Paths</h3>
+            <p>Beautifully laid pathways using natural stone and pavers. and creative landscape design.<p>
+                                <a href="#">Read More</a>
+        </div>
+      </div>
+<!-- Card 4 -->
+       <div class="card">
+        <img src="images/Outside Furniture Card3.jpeg" alt="Patio Furniture" />
+        <div class="card-content">
+          <h3>Patio Furniture</h3>
+            <p>Amazingly designed patio furniture that can be laid out on your pato for guest and family use.<p>
+                                <a href="#">Read More</a>
+        </div>
+      </div>
+   </div>
+
+    </section>
+    <!-- FOOTER SECTION -->
+    <footer class="footer">
+        <!--&copy; is the copyright symbol entity. <span id="year"></span> will be filled dynamically by JavaScript   -->
+
+      <p>&copy; <span id="year"></span> VetBoss Furniture & Landscape &amp;  Landscape. All rights reserved.</p>
+
+      <!--JAVASCRIPT SECTION-->
+
+<script>
+    // Smooth scrolling for any link that starts with #
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener("click", function(e) {
+        e.preventDefault();                    // Stop default jump behavior
+        var target = document.querySelector(this.getAttribute("href"));
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth" });  // Smooth scroll animation
+        }
+      });
+    });
+    // Scroll-reveal animation for cards
+    var cards = document.querySelectorAll(".card"); 
+    function revealCards() {
+      var triggerBottom = window.innerHeight * 0.85;   // Trigger point (85% down the screen)
+      cards.forEach(function(card) {
+        var cardTop = card.getBoundingClientRect().top;
+        if (cardTop < triggerBottom) {
+          card.classList.add("show");           // Add .show class to trigger CSS animation
+        }
+      });
+    }
+    // Run animation on scroll and once on page load
+    window.addEventListener("scroll", revealCards);
+    revealCards();
+    // Dynamically insert current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+
   </body>
 </html>
